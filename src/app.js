@@ -9,7 +9,7 @@ export function createApp() {
   const app = express();
   app.disable('x-powered-by');
   app.use(helmet());
-  app.use(cors({ origin: env.allowedOrigins }));
+  app.use(cors({ origin: env.allowedOrigins.includes('*') ? '*' : env.allowedOrigins }));
   app.use(express.json({ limit: '2mb' }));
   app.use('/api', api);
 
